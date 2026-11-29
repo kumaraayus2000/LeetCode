@@ -3,16 +3,14 @@ class Solution:
         
         i = 0
         min_sum = float("inf")
-        l1 = min_sum
 
+        while i< len(nums):
 
-        while i<len(nums):
-
-            j=i
+            j = i
             sum1 = 0
-            while j-i+1<=r and j<len(nums):
 
-                sum1 = sum1 + nums[j]
+            while j<len(nums) and j-i+1<=r:
+                sum1+=nums[j]
 
                 length = j-i+1
 
@@ -23,8 +21,7 @@ class Solution:
 
             i+=1
 
-
-        if min_sum == l1:
+        if min_sum == float("inf"):
             return -1
 
         return min_sum
