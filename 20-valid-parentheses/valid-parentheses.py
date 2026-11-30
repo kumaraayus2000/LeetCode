@@ -1,26 +1,24 @@
 class Solution:
     def isValid(self, s: str) -> bool:
+        
         s1 = []
 
-        for x in s:
-            if x=='[' or x=='{' or x=='(':
-                s1.append(x)
-            else:
-                if not s1:
-                    return False
-
-                if x==']' and s1[-1]=='[':
+        for c in s:
+            if c=='[' or c=='{' or c=='(':
+                s1.append(c)
+            elif s1:
+                if c == '}' and s1[-1]=='{':
                     s1.pop()
-                elif x=='}' and s1[-1] =='{':
+                elif c==']' and s1[-1]=='[':
                     s1.pop()
-                elif x==')' and s1[-1]=='(':
+                elif c==')' and s1[-1]=='(':
                     s1.pop()
                 else:
                     return False
+            else:
+                return False
 
-        if not s1:
-            return True
-
-        return False
-            
-
+        if s1:
+            return False
+        
+        return True
